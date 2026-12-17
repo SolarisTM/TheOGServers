@@ -475,20 +475,34 @@
         }
 
         function getPlatformFromUrl() {
+            if (window.location.hash.startsWith('#games')) {
+                const fragmentQuery = window.location.hash.includes('?')
+                    ? window.location.hash.slice(window.location.hash.indexOf('?') + 1)
+                    : '';
+                return new URLSearchParams(fragmentQuery).get('platform') || 'all';
+            }
+
             return new URLSearchParams(window.location.search).get('platform') || 'all';
+        }
+
+        function scrollToGames(behavior = 'smooth') {
+            const gamesSection = document.getElementById('games');
+            if (!gamesSection) return;
+
+            window.requestAnimationFrame(() => {
+                gamesSection.scrollIntoView({ behavior, block: 'start' });
+            });
         }
 
         function updatePlatformUrl(selectedPlatform) {
             const url = new URL(window.location.href);
 
-            // All is the default view, so it does not need a platform parameter.
-            if (selectedPlatform === 'all') {
-                url.searchParams.delete('platform');
-            } else {
-                url.searchParams.set('platform', selectedPlatform);
-            }
+            url.searchParams.delete('platform');
 
-            const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+            const gamesHash = selectedPlatform === 'all'
+                ? '#games'
+                : `#games?platform=${encodeURIComponent(selectedPlatform)}`;
+            const nextUrl = `${url.pathname}${url.search}${gamesHash}`;
             const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
 
             if (nextUrl !== currentUrl) {
@@ -501,14 +515,25 @@
                 const selectedPlatform = filterButton.dataset.platformFilter;
                 applyPlatformFilter(selectedPlatform);
                 updatePlatformUrl(selectedPlatform);
+                scrollToGames();
             });
         });
 
         applyPlatformFilter(getPlatformFromUrl());
 
-        window.addEventListener('popstate', () => {
+        if (window.location.hash.startsWith('#games')) {
+            scrollToGames('auto');
+        }
+
+        function restoreGamesViewFromUrl() {
             applyPlatformFilter(getPlatformFromUrl());
-        });
+            if (window.location.hash.startsWith('#games')) {
+                scrollToGames();
+            }
+        }
+
+        window.addEventListener('popstate', restoreGamesViewFromUrl);
+        window.addEventListener('hashchange', restoreGamesViewFromUrl);
 
         interactiveElements.forEach(el => {
             el.addEventListener('mouseenter', () => {
