@@ -456,19 +456,58 @@
         });
 
         const platformFilterButtons = document.querySelectorAll('.platform-filter');
+
+        function applyPlatformFilter(selectedPlatform) {
+            const validPlatforms = ['all', 'pc', 'ps3'];
+            const platform = validPlatforms.includes(selectedPlatform) ? selectedPlatform : 'all';
+
+            gameCards.forEach(card => {
+                const platforms = card.dataset.platforms.split(/\s+/);
+                card.hidden = platform !== 'all' && !platforms.includes(platform);
+            });
+
+            platformFilterButtons.forEach(button => {
+                button.setAttribute(
+                    'aria-pressed',
+                    String(button.dataset.platformFilter === platform)
+                );
+            });
+        }
+
+        function getPlatformFromUrl() {
+            return new URLSearchParams(window.location.search).get('platform') || 'all';
+        }
+
+        function updatePlatformUrl(selectedPlatform) {
+            const url = new URL(window.location.href);
+
+            // All is the default view, so it does not need a platform parameter.
+            if (selectedPlatform === 'all') {
+                url.searchParams.delete('platform');
+            } else {
+                url.searchParams.set('platform', selectedPlatform);
+            }
+
+            const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+            const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+
+            if (nextUrl !== currentUrl) {
+                window.history.pushState({ platform: selectedPlatform }, '', nextUrl);
+            }
+        }
+
         platformFilterButtons.forEach(filterButton => {
             filterButton.addEventListener('click', () => {
                 const selectedPlatform = filterButton.dataset.platformFilter;
-
-                gameCards.forEach(card => {
-                    const platforms = card.dataset.platforms.split(/\s+/);
-                    card.hidden = selectedPlatform !== 'all' && !platforms.includes(selectedPlatform);
-                });
-
-                platformFilterButtons.forEach(button => {
-                    button.setAttribute('aria-pressed', String(button === filterButton));
-                });
+                applyPlatformFilter(selectedPlatform);
+                updatePlatformUrl(selectedPlatform);
             });
+        });
+
+        applyPlatformFilter(getPlatformFromUrl());
+
+        window.addEventListener('popstate', () => {
+            applyPlatformFilter(getPlatformFromUrl());
         });
 
         interactiveElements.forEach(el => {
