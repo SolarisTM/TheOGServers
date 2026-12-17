@@ -10,7 +10,6 @@
 
     <link rel="stylesheet" href="https://unpkg.com/xp.css">
     <style>
-        /* --- DESKTOP --- */
         html {
             scroll-behavior: smooth;
         }
@@ -119,6 +118,83 @@
             font-size: 24px;
         }
 
+        .platform-filter-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 20px 0;
+            background: #191919;
+        }
+
+        .platform-filter {
+            min-width: 90px;
+            height: 32px;
+            font-family: "Tahoma", sans-serif;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #1b2b3b;
+            background: linear-gradient(180deg, #c6d4e2 0%, #a7bacd 100%);
+            border: 1px solid #71879d;
+            box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.55), inset -1px -1px 0 rgba(40, 58, 76, 0.18);
+        }
+
+        .platform-filter:hover {
+            background: linear-gradient(180deg, #b8cadd 0%, #96aec5 100%);
+        }
+
+        .platform-filter[aria-pressed="true"] {
+            background: linear-gradient(180deg, #9db3c9 0%, #849eb8 100%);
+            border-color: #627d99;
+            box-shadow: inset 1px 1px 2px rgba(35, 52, 70, 0.3);
+        }
+
+        .game-card[hidden] {
+            display: none !important;
+        }
+
+        .game-card {
+            position: relative;
+        }
+
+        .platform-icons {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            z-index: 2;
+            display: flex;
+            gap: 5px;
+            pointer-events: none;
+        }
+
+        .platform-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            height: auto;
+            min-width: 0;
+            max-width: 68px;
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            background: transparent;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        .platform-icons .platform-icon img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 68px;
+            max-height: 24px;
+            object-fit: contain;
+            flex: 0 1 auto;
+        }
+
         .game-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -172,13 +248,14 @@
             border-top: 1px solid #252525;
         }
 
-        /* --- MOBILE --- */
         @media (max-width: 768px) {
             body { padding: 5px 0; }
             .main-window { margin-top: 0; margin-bottom: 0; }
             .action-buttons { flex-wrap: wrap; gap: 8px; padding: 15px 10px; }
             .action-buttons .nav-link, .action-buttons button { min-width: calc(50% - 10px); flex-grow: 1; }
             .welcome-section { padding: 15px; margin: 10px; }
+            .platform-filter-bar { padding: 12px 10px 0; }
+            .platform-filter { flex: 1; max-width: 110px; min-width: 0; }
             .welcome-gif { max-width: 70%; }
             .arrow-gif { width: 30px; }
             .game-grid { grid-template-columns: repeat(2, 1fr); padding: 15px; gap: 15px; }
@@ -270,52 +347,58 @@
                     <p>Our goal is to keep amazing classic PC games alive and functioning by providing community servers for those that are considered older nowadays, but still remain gems and better than new ones.</p>
                 </div>
 
+                <div class="platform-filter-bar" role="group" aria-label="Filter games by platform">
+                    <button type="button" class="platform-filter" data-platform-filter="all" aria-pressed="true">All</button>
+                    <button type="button" class="platform-filter" data-platform-filter="pc" aria-pressed="false">PC</button>
+                    <button type="button" class="platform-filter" data-platform-filter="ps3" aria-pressed="false">PS3</button>
+                </div>
+
                 <div class="game-grid" id="games">
-                    <a href="games/battlefield2.html" class="game-card nav-element">
+                    <a href="games/battlefield2.html" class="game-card nav-element" data-platforms="pc">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Battlefield%202.png">
                         <div class="game-title">Battlefield 2</div>
                     </a>
-                    <a href="games/codmw.html" class="game-card nav-element">
+                    <a href="games/codmw.html" class="game-card nav-element" data-platforms="pc">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Call%20of%20Duty%20Modern%20Warfare%20(2007).png">
                         <div class="game-title">Call of Duty: Modern Warfare (2007)</div>
                     </a>
-                    <a href="games/csgo.html" class="game-card nav-element">
+                    <a href="games/csgo.html" class="game-card nav-element" data-platforms="pc ps3">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Counter-Strike%20Global%20Offensive.png">
                         <div class="game-title">Counter-Strike: Global Offensive</div>
                     </a> 
-                    <a href="games/cssource.html" class="game-card nav-element">
+                    <a href="games/cssource.html" class="game-card nav-element" data-platforms="pc">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Counter-Strike%20Source.png">
                         <div class="game-title">Counter-Strike: Source</div>
                     </a>                    
-                    <a href="games/garrysmod.html" class="game-card nav-element">
+                    <a href="games/garrysmod.html" class="game-card nav-element" data-platforms="pc">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Garry's%20Mod.png">
                         <div class="game-title">Garry's Mod</div>
                     </a>                  
-                    <a href="games/halflife.html" class="game-card nav-element">
+                    <a href="games/halflife.html" class="game-card nav-element" data-platforms="pc">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Half-Life.png">
                         <div class="game-title">Half-Life</div>
                     </a>
-                    <a href="games/halflife2.html" class="game-card nav-element">
+                    <a href="games/halflife2.html" class="game-card nav-element" data-platforms="pc">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Half-Life%202.png">
                         <div class="game-title">Half-Life 2</div>
                     </a>
-                    <a href="games/halflife2dm.html" class="game-card nav-element">
+                    <a href="games/halflife2dm.html" class="game-card nav-element" data-platforms="pc">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Half-Life%202%20Deathmatch.png">
                         <div class="game-title">Half-Life 2: Deathmatch</div>
                     </a>
-                    <a href="games/killingfloor.html" class="game-card nav-element">
+                    <a href="games/killingfloor.html" class="game-card nav-element" data-platforms="pc">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Killing%20Floor.png">
                         <div class="game-title">Killing Floor</div>
                     </a>
-                    <a href="games/quake3.html" class="game-card nav-element">
+                    <a href="games/quake3.html" class="game-card nav-element" data-platforms="pc ps3">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Quake%203.png">
                         <div class="game-title">Quake 3</div>
                     </a>
-                    <a href="games/swat4.html" class="game-card nav-element">
+                    <a href="games/swat4.html" class="game-card nav-element" data-platforms="pc">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/SWAT%204.png">
                         <div class="game-title">SWAT 4</div>
                     </a>
-                    <a href="games/xash3d.html" class="game-card nav-element">
+                    <a href="games/xash3d.html" class="game-card nav-element" data-platforms="pc ps3">
                         <img src="https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/banners/Xash3D.png">
                         <div class="game-title">Xash3D</div>
                     </a>
@@ -333,6 +416,60 @@
         const hoverSound = new Audio('https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/sounds/windows-xp/Windows%20XP%20Balloon.mp3');
 
         const interactiveElements = document.querySelectorAll('.nav-element, button, .game-card');
+
+        const platformIcons = {
+            pc: {
+                label: 'PC',
+                image: 'https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/icons/platforms/PC.png'
+            },
+            ps3: {
+                label: 'PlayStation 3',
+                image: 'https://raw.githubusercontent.com/SolarisTM/TheOGServers/refs/heads/main/images/icons/platforms/Sony%20PlayStation%203.png'
+            }
+        };
+
+        const gameCards = document.querySelectorAll('.game-card[data-platforms]');
+        gameCards.forEach(card => {
+            const iconContainer = document.createElement('div');
+            iconContainer.className = 'platform-icons';
+            iconContainer.setAttribute('aria-label', 'Available platforms');
+
+            card.dataset.platforms.split(/\s+/).forEach(platform => {
+                const platformInfo = platformIcons[platform];
+                if (!platformInfo) return;
+
+                const icon = document.createElement('span');
+                icon.className = 'platform-icon';
+                icon.title = platformInfo.label;
+                icon.setAttribute('role', 'img');
+                icon.setAttribute('aria-label', platformInfo.label);
+
+                const image = document.createElement('img');
+                image.src = platformInfo.image;
+                image.alt = platformInfo.label;
+                image.loading = 'lazy';
+                icon.appendChild(image);
+                iconContainer.appendChild(icon);
+            });
+
+            card.appendChild(iconContainer);
+        });
+
+        const platformFilterButtons = document.querySelectorAll('.platform-filter');
+        platformFilterButtons.forEach(filterButton => {
+            filterButton.addEventListener('click', () => {
+                const selectedPlatform = filterButton.dataset.platformFilter;
+
+                gameCards.forEach(card => {
+                    const platforms = card.dataset.platforms.split(/\s+/);
+                    card.hidden = selectedPlatform !== 'all' && !platforms.includes(selectedPlatform);
+                });
+
+                platformFilterButtons.forEach(button => {
+                    button.setAttribute('aria-pressed', String(button === filterButton));
+                });
+            });
+        });
 
         interactiveElements.forEach(el => {
             el.addEventListener('mouseenter', () => {
