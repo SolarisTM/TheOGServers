@@ -471,15 +471,15 @@
 
                 <aside class="sidebar">
                     <div class="sidebar-window">
-                        <div class="sidebar-header">Connect</div>
+                        <div class="sidebar-header">Online Patches</div>
                         <div class="sidebar-body">
-                            <button class="nav-element steam-btn" onclick="window.location.href='https://drive.google.com/file/d/1Gtt96BZrso4ZPNVTUxnQ8amUu-myjboz/view'">
+                            <button class="nav-element steam-btn" onclick="window.location.href='https://discord.com/channels/796832509715152926/1568815501688307836'">
                                 Join Server
                             </button>
                             <div class="console-copy-box" onclick="copyConsoleIP()" title="Click to copy">
-                                play.theogservers.com:16567
+                                47.233.98.90
                             </div>
-                            <span id="copy-status">IP Copied to Clipboard!</span>
+                            <span id="copy-status">DNS Copied to Clipboard!</span>
                         </div>
                     </div>
 
@@ -492,7 +492,7 @@
                             </div>
                             <div class="detail-item">
                                 <span class="detail-label">Version:</span>
-                                <span>Feb 2026</span>
+                                <span>GoneSpy</span>
                             </div>
                             <div class="detail-item">
                                 <span class="detail-label">Mode:</span>
@@ -500,7 +500,7 @@
                             </div>
                             <div class="detail-item">
                                 <span class="detail-label">Max. Players:</span>
-                                <span>64</span>
+                                <span>Variable</span>
                             </div>
                         </div>
                     </div>
@@ -543,7 +543,7 @@
         function toggleMusic() { if (themeMusic.paused) { themeMusic.play(); } else { themeMusic.pause(); } }
 
         function copyConsoleIP() {
-            const ip = "play.theogservers.com:16567";
+            const ip = "47.233.98.90";
             const status = document.getElementById('copy-status');
             navigator.clipboard.writeText(ip).then(() => {
                 status.style.opacity = "1";
